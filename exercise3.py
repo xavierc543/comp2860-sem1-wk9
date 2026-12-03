@@ -25,7 +25,7 @@ class ARC4:
             self.S[j] = temp
         
     def prga(self, keystream_length:int) -> bytes:
-        """
+        """gi
         TODO: This function should implement the ARC4 pseudorandom generation algorithm (PRGA) as specified on the worksheet
 
         Parameters:
