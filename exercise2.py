@@ -1,7 +1,3 @@
-#Xavier Cunningham 
-#zvnz0038@leeds.ac.uk
-#202028992
-
 from saes import SimplifiedAES
 from Cryptodome.Random import get_random_bytes
 from Cryptodome.Util.strxor import strxor
@@ -41,7 +37,7 @@ class SAES_CBC:
             bytes: the ciphertext
         '''
 
-        if plaintext % 2 != 0:
+        if len(plaintext) % 2 != 0:
             raise ValueError("Plaintext length must be a multiple of the key length")
         
         PreviousBlock = self.iv
@@ -49,8 +45,8 @@ class SAES_CBC:
 
         for i in range(0, len(plaintext), 2):
             currentblock = plaintext[i: i + 2]
-            currentblock = currentblock ^ PreviousBlock
-            encryptedblock = self.block_cipher(currentblock)
+            currentblock = strxor(currentblock, PreviousBlock)
+            encryptedblock = self.block_cipher.encrypt(currentblock)
             PreviousBlock = encryptedblock
             ciphertext += encryptedblock
         
@@ -74,7 +70,7 @@ class SAES_CBC:
         for i in range(0, len(ciphertext), self.blocksize):
             cipher_block = ciphertext[i:i + self.blocksize]
             decrypted_block = self.block_cipher.decrypt(cipher_block)
-            plain_block = decrypted_block ^ previous_block
+            plain_block = strxor(decrypted_block, previous_block)
             plaintext += plain_block
             previous_block = cipher_block
 
