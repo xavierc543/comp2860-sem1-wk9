@@ -1,3 +1,7 @@
+#Xavier Cunningham 
+#zvnz0038@leeds.ac.uk
+#202028992
+
 from saes import SimplifiedAES
 from Cryptodome.Random import get_random_bytes
 from Cryptodome.Util.strxor import strxor
@@ -70,7 +74,7 @@ class SAES_CBC:
         for i in range(0, len(ciphertext), self.blocksize):
             cipher_block = ciphertext[i:i + self.blocksize]
             decrypted_block = self.block_cipher.decrypt(cipher_block)
-            plain_block = strxor(decrypted_block, previous_block)
+            plain_block = decrypted_block ^ previous_block
             plaintext += plain_block
             previous_block = cipher_block
 
