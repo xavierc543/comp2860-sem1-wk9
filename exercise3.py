@@ -1,3 +1,7 @@
+#Xavier Cunningham 
+#zvnz0038@leeds.ac.uk
+#202028992
+
 from Cryptodome.Random import get_random_bytes
 
 class ARC4:
