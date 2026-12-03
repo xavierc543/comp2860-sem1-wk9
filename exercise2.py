@@ -36,8 +36,20 @@ class SAES_CBC:
         Returns:
             bytes: the ciphertext
         '''
+
+        if plaintext % 2 != 0:
+            raise ValueError("Plaintext length must be a multiple of the key length")
+        
+        PreviousBlock = self.iv
         ciphertext = b''
-        #TODO: Your code should go here
+
+        for i in range(0, len(plaintext), 2):
+            currentblock = plaintext[i: i + 2]
+            currentblock = currentblock ^ PreviousBlock
+            encryptedblock = self.block_cipher(currentblock)
+            PreviousBlock = encryptedblock
+            ciphertext += encryptedblock
+        
         return ciphertext
 
     def decrypt(self, ciphertext: bytes) -> bytes:
@@ -49,8 +61,19 @@ class SAES_CBC:
         Returns:
             bytes: the plaintext
         '''
+        if len(ciphertext) % self.blocksize != 0:
+            raise ValueError('Ciphertext length must be a multiple of blocksize (2 bytes)')
+
         plaintext = b''
-        #TODO: Your code should go here
+        previous_block = self.iv
+
+        for i in range(0, len(ciphertext), self.blocksize):
+            cipher_block = ciphertext[i:i + self.blocksize]
+            decrypted_block = self.block_cipher.decrypt(cipher_block)
+            plain_block = strxor(decrypted_block, previous_block)
+            plaintext += plain_block
+            previous_block = cipher_block
+
         return plaintext
 
 if __name__ == '__main__':

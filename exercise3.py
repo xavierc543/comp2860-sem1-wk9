@@ -12,9 +12,18 @@ class ARC4:
         Parameters:
             key (bytes): The key should be 5 to 256 bytes long
         """
-        # TODO: REPLACE WITH YOUR IMPLEMENTATION
-        pass
+        if (5 <= len(key) <= 256) == False:
+            raise ValueError("The key must be 5 to 256 bytes long")
 
+        self.S = [i for i in range(256)]
+        j = 0
+
+        for i in range(256): 
+            j = ( j + self.S[i] + key[i % len(key)] ) % 256
+            temp = self.S[i]
+            self.S[i] = self.S[j]
+            self.S[j] = temp
+        
     def prga(self, keystream_length:int) -> bytes:
         """
         TODO: This function should implement the ARC4 pseudorandom generation algorithm (PRGA) as specified on the worksheet
@@ -26,9 +35,26 @@ class ARC4:
             bytes: The keystream
         """
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
-        keystream = b""
-        return keystream
 
+
+        keystream = b""
+        j = 0
+        i = 0
+
+        for null in range(keystream_length):
+            i = (i + 1) % 256
+            j = (j + self.S[i]) % 256
+
+            temp = self.S[i]
+            self.S[i] = self.S[j]
+            self.S[j] = temp
+
+            t = (self.S[i] + self.S[j]) % 256 
+            keystream += bytes([self.S[t]])
+            
+
+        return keystream
+ 
     def encrypt(self, plaintext:bytes) -> bytes:
         """
         Encrypts the plaintext using the ARC4 cipher.
@@ -43,7 +69,13 @@ class ARC4:
             bytes: The ciphertext
         """
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
+
         ciphertext = b""
+        keystream = self.prga(len(plaintext))
+        for i in range(len(plaintext)):
+            convertedbyte = plaintext[i] ^ keystream[i]
+            ciphertext += bytes([convertedbyte])
+        
         return ciphertext
 
     def decrypt(self, ciphertext:bytes) -> bytes:
@@ -59,8 +91,14 @@ class ARC4:
         Returns:
             bytes: The plaintext
         """
-        # TODO: REPLACE WITH YOUR IMPLEMENTATION
+        
         plaintext = b""
+
+        keystream = self.prga(len(ciphertext))
+        for i in range(len(ciphertext)):
+            convertedbyte = ciphertext[i] ^ keystream[i]
+            plaintext += bytes([convertedbyte])
+
         return plaintext
 
 def main():

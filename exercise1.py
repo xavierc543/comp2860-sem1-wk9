@@ -32,6 +32,21 @@ class VernamCipher:
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
         ciphertext = b""
         key = b""
+        import random
+
+        key = random.randbytes(len(plaintext))
+        self.key = key
+        
+        EncryptedBytes = []
+
+        for i in range(len(plaintext)):
+            PlainByte = plaintext[i]
+            KeyByte = key[i]
+            EncryptedByte = PlainByte ^ KeyByte
+            EncryptedBytes.append(EncryptedByte)
+
+        ciphertext = bytes(EncryptedBytes)
+        
         return (ciphertext, key)
 
     def decrypt(self,ciphertext: bytes) -> bytes:
@@ -48,8 +63,19 @@ class VernamCipher:
         Returns:
             bytes: The plaintext
         """
-        # TODO: REPLACE WITH YOUR IMPLEMENTATION
+        
         plaintext = b""
+        key = self.key
+
+        DecryptedBytes = []
+
+        for i in range(len(ciphertext)):
+            CypherByte = ciphertext[i]
+            KeyByte = key[i]
+            DecryptedByte = CypherByte ^ KeyByte
+            DecryptedBytes.append(DecryptedByte)
+
+        plaintext = bytes(DecryptedBytes)
         return plaintext
 
 def main():
